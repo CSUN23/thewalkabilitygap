@@ -23,7 +23,7 @@ export default function Home() {
             </div>
             <div className="openImage">
               <img
-                src='public/hiscon.jpg'
+                src='hiscon.jpg'
                 alt="Traffic on the Freeway in Downtown Los Angeles Free Stock Photo (Reynaga, Pexels)."
               />
               <p className="imageCredit">Traffic on the Freeway in Downtown Los Angeles Free Stock Photo (Reynaga, Pexels).</p>
@@ -37,7 +37,7 @@ export default function Home() {
             </div>
             <div className="openImage">
               <img
-                src='public/intro.jpg'
+                src='intro.jpg'
                 alt='"Set Freeway Opening," 1960 (Los Angeles Public Library)'
               />
               <p className="imageCredit">"Set Freeway Opening," 1960 (Los Angeles Public Library)</p>
