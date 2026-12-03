@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import TableauMap from '../components/TableauMap'
 
 const questions = [
   {
@@ -12,8 +13,15 @@ const questions = [
     id: 'q2',
     short: 'Transit access',
     question: 'Do lower-walkability counties have access to other transportation modes?',
-    findings: ['[Finding 1]', '[Finding 2]'],
-    takeaway: '[One sentence answering the question.]',
+    findings: [
+      'Transit access in California is uneven: the average distance to the nearest transit stop ranges from about 0.17 to 0.70 miles by county.',
+      'Coastal counties such as San Francisco and Los Angeles are closest to transit.',
+      'Inland counties near the Sierra Nevada are much farther from transit stops.',
+      'San Bernardino County averages 0.36 miles to the nearest stop, with a walkability score of 11.19 out of 20 and 5.2% of households without a car.',
+    ],
+    takeaway: 'Less walkable, more rural counties also tend to be farther from transit, leaving households without cars with fewer ways to get around.',
+    tableau: 'https://public.tableau.com/shared/K4RHFBMP7',
+    tableauTitle: 'Interactive map of walkability and distance to transit in California',
   },
   {
     id: 'q3',
@@ -67,7 +75,11 @@ export default function Analysis() {
 
                     <div className="qGrid">
                         <div className="qViz">
-                        [Tableau chart for Q{active + 1}]
+                            {q.tableau ? (
+                                <TableauMap src={q.tableau} title={q.tableauTitle} />
+                            ) : (
+                                <p>[Map coming soon]</p>
+                            )}
                         </div>
 
                         <div className="qFindings">

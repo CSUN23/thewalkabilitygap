@@ -557,8 +557,9 @@
 .qPanel h2 {
   font-family: 'Fraunces', serif;
   font-size: 2rem;
+  line-height: 1.3;
   margin: 0.6rem 0 1.5rem;
-  max-width: 30ch;
+  max-width: none;
 }
 
 .qGrid {
@@ -669,4 +670,36 @@
 @media (max-width: 700px) {
   .litSection { padding: 2rem 1.5rem; margin: 2rem 1rem; }
   .pullQuote { font-size: 1.25rem; }
+}
+
+.tableauWrap {
+  width: 100%;
+  border: 1px solid var(--sage);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFDF7;
+}
+
+.tableauWrap iframe {
+  display: block;
+  width: 100%;
+  height: 650px;
+  border: 0;
+}
+
+/* Tabs with a map: map full width, findings underneath */
+.qGrid:has(.tableauWrap) {
+  grid-template-columns: 1fr;
+}
+
+/* Don't shrink-and-center the map inside the chart box */
+.qViz:has(.tableauWrap) {
+  display: block;
+  min-height: 0;
+  border: none;
+  background: none;
+}
+
+@media (max-width: 700px) {
+  .tableauWrap iframe { height: 480px; }
 }
