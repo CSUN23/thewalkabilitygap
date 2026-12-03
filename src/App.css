@@ -579,6 +579,31 @@
   color: #4A4C48;
 }
 
+.qViz img {
+  display: block;
+  max-width: 100%;
+  max-height: 600px;       
+  width: auto;          
+  margin: 0 auto;         
+  border: 1px solid var(--sage);
+  border-radius: 12px;
+}
+
+.qViz figcaption {
+  text-align: center;      
+}
+
+.qViz:has(figure) {
+  display: block;
+  min-height: 0;
+  border: none;            
+  background: none;       
+}
+
+.qViz figure {
+  margin: 0;
+}
+
 .qFindings h3 {
   font-family: 'Fraunces', serif;
   margin: 0 0 0.5rem;
@@ -702,4 +727,23 @@
 
 @media (max-width: 700px) {
   .tableauWrap iframe { height: 480px; }
+}
+
+.mapSection {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.mapSection h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.mapSection p {
+  margin: 0 0 1.5rem;
+  line-height: 1.7;
 }

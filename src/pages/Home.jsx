@@ -1,4 +1,5 @@
 import WalkingPath from '../components/WalkingPath'
+import TableauMap from '../components/TableauMap'
 
 export default function Home() {
   return (
@@ -49,6 +50,17 @@ export default function Home() {
               <p>To measure the walkability levels, we relied on the United States Environmental Protection Agency's (EPA) National Walkability Index. This index ranges from 1 to 20, with 1 indicating low walkability and 20 indicating high walkability (National Walkability Index). To measure redlining, we used the Home Owners Loan Corporation (HOLC) neighborhood grading system dataset, which categorized California regions from A to D, with A being the ‘best’ neighborhood to lend to and D being a ‘hazardous’ neighborhood to lend to (Home Owners Loan Corporation). In addition, we also used government-funded datasets that include information on neighborhood economics, transportation, and health.</p>
               <p>We chose these datasets because they came from the government, a credible source, and included geographic data we could compare with California regions. This is important to our project because we needed to visualize how, within one state, neighborhood walkability can vary based on historical precedent that has affected infrastructure funding today and how it continues to affect generations of people.</p>
             </div>
+          </section>
+          <section className="mapSection">
+            <h2>Explore the Map</h2>
+            <p>
+              Hover over a county to see its walkability score, distance to the nearest
+              transit stop, and share of households without a car.
+            </p>
+            <TableauMap
+              src="https://public.tableau.com/shared/K4RHFBMP7"
+              title="Interactive map of walkability and distance to transit in California"
+            />
           </section>
           <section className="litSection">
             <h2>Why It Matters</h2>

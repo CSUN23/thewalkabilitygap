@@ -19,14 +19,16 @@ const questions = [
       'Inland counties near the Sierra Nevada are much farther from transit stops.',
       'San Bernardino County averages 0.36 miles to the nearest stop, with a walkability score of 11.19 out of 20 and 5.2% of households without a car.',
     ],
+    tableau: 'https://public.tableau.com/views/Book2_17962893187640/TransitAccessMap',
+    tableauTitle: 'Interactive map of transit access and car-free households by California county',
     takeaway: 'Less walkable, more rural counties also tend to be farther from transit, leaving households without cars with fewer ways to get around.',
-    tableau: 'https://public.tableau.com/shared/K4RHFBMP7',
-    tableauTitle: 'Interactive map of walkability and distance to transit in California',
   },
   {
     id: 'q3',
     short: 'Health & environment',
     question: "How are walkability levels related to residents' health and environmental conditions, such as air pollution, in California neighborhoods?",
+    image: 'health_analysis.png',
+    imageAlt: 'Map of California counties shaded by EPA walkability score, with figures colored by average obesity rate',
     findings: ['[Finding 1]', '[Finding 2]'],
     takeaway: '[One sentence answering the question.]',
   },
@@ -77,11 +79,18 @@ export default function Analysis() {
                         <div className="qViz">
                             {q.tableau ? (
                                 <TableauMap src={q.tableau} title={q.tableauTitle} />
+                            ) : q.image ? (
+                                <figure>
+                                <img
+                                    src={`${import.meta.env.BASE_URL}${q.image}`}
+                                    alt={q.imageAlt}
+                                />
+                                <figcaption className="imageCredit">{q.credit}</figcaption>
+                                </figure>
                             ) : (
                                 <p>[Map coming soon]</p>
                             )}
                         </div>
-
                         <div className="qFindings">
                         <h3>What we found</h3>
                         <ul>
