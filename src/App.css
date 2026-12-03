@@ -459,7 +459,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url('/bg_data.jpg');
+  background-image: url('/bg_analysis.jpg');
   background-size: cover;
   background-position: center bottom;
   pointer-events: none;
@@ -494,11 +494,11 @@
 }
 
 .qRow {
+  margin-top: 1rem;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: -1.6rem;            /* overlap the banner edge */
   position: relative;
   z-index: 2;
 }
@@ -611,4 +611,62 @@
 @media (prefers-reduced-motion: reduce) {
   .qPanel { animation: none; }
   .qBox { transition: none; }
+}
+
+.imageCredit {
+  font-size: 0.8rem;       
+  color: #4A4C48;      
+  margin: 0.4rem 0 0; 
+}
+
+.litSection {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;             /* text column ~ 75 characters wide = easy to read */
+  margin: 3rem auto;            /* centered, with space above and below */
+  padding: 3rem 3.5rem;
+  background: #FFFDF7;          /* soft white card, like your stat boxes */
+  border: 1px solid var(--sage);
+  border-top: 4px solid var(--amber);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(46, 47, 45, 0.08);
+}
+
+.litSection h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem;
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+.litSection p {
+  line-height: 1.8;
+  margin: 0 0 1.25rem;
+}
+
+/* The big quote in the middle */
+.pullQuote {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--green);
+  margin: 2rem 0;
+  padding: 0 1rem;
+  border: none;                 /* removes the long amber lines */
+}
+
+.pullQuote::before,
+.pullQuote::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--amber);
+  margin: 1rem auto;            /* short amber dash above and below the quote */
+}
+
+@media (max-width: 700px) {
+  .litSection { padding: 2rem 1.5rem; margin: 2rem 1rem; }
+  .pullQuote { font-size: 1.25rem; }
 }
