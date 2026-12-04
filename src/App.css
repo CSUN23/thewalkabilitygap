@@ -712,12 +712,11 @@
   border: 0;
 }
 
-/* Tabs with a map: map full width, findings underneath */
 .qGrid:has(.tableauWrap) {
-  grid-template-columns: 1fr;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
 }
 
-/* Don't shrink-and-center the map inside the chart box */
 .qViz:has(.tableauWrap) {
   display: block;
   min-height: 0;
