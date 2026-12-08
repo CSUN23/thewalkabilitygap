@@ -433,7 +433,7 @@
 }
 
 .textLink {
-  color: var(--cream);
+  color: black;
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -724,6 +724,19 @@
   background: none;
 }
 
+.qSummary {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+.transitionText { font-style: italic; margin-top: 2rem; }
+
+@media (max-width: 800px) {
+  .qSummary { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 700px) {
   .tableauWrap iframe { height: 480px; }
 }
@@ -745,4 +758,101 @@
 .mapSection p {
   margin: 0 0 1.5rem;
   line-height: 1.7;
+}
+
+.critiqueBlock {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--sage);
+}
+.critiqueBlock h3 { font-family: 'Fraunces', serif; font-size: 1.5rem; margin: 0 0 0.75rem; }
+.critiqueBlock p { line-height: 1.8; max-width: 75ch; }
+
+.layerFlow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+.layerFlow button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFDF7;
+  border: 2px solid var(--sage);
+  border-radius: 999px;
+  padding: 0.4rem 1rem 0.4rem 0.4rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(46, 47, 45, 0.08);
+}
+.layerArrow { color: var(--amber); font-size: 1.5rem; font-weight: 700; }
+
+.stepNum {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.litSection h2 .stepNum {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0 auto 0.6rem;
+  background: var(--amber);
+  color: var(--charcoal);
+  font-size: 1.2rem;
+}
+
+.circle-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin: 2rem 0 4rem;
+
+  width: min(1100px, 95vw);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.circle {
+  width: 320px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 2.75rem;
+  background: #E8EDDC;
+  border: 2px solid var(--sage);
+  box-shadow: 0 6px 16px rgba(46, 47, 45, 0.1);
+}
+
+.circle h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+}
+
+.circle p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.acknowledgements h1 {
+  text-align: center;
 }

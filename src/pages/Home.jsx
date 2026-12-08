@@ -9,7 +9,7 @@ export default function Home() {
           <h1>The Walkability Gap</h1>
           <p>
             <span className="highlighted">
-              How the history of redlining still shapes walkability, transportation, and health in California.
+              Does the history of redlining shape walkability, transportation, and health in California.
             </span>
           </p>
         </div>
@@ -17,6 +17,27 @@ export default function Home() {
 
       <main>
         <WalkingPath>
+          <section className="openSection">
+            <div className="openText">
+              <h2>Introduction</h2>
+              <p>Walkability is not simply something a neighborhood has or lacks, but a relationship between infrastructure and residents. Often treated as something technical, like sidewalk or intersection placement, which does not account for the resident’s use. This project investigates what walkability actually means and how it relates to the residents it is supposed to serve in California.
+                  While many factors can influence a neighborhood's walkability, we decided to explore three research questions, each corresponding to the variables history, transportation, economic status, and resident health in relation to walkability.
+
+                  Do historically redlined cities and neighborhoods have lower walkability, or higher?
+
+                  What health factors influence walkability in lower vs. higher socio-economic regions, and what are they caused by? 
+
+                  How does transit access to jobs differ between low-wage and high-wage neighborhoods, and what does this suggest about who benefits most from current public transit?
+                </p>
+            </div>
+            <div className="openImage">
+              <img
+                src='hiscon.jpg'
+                alt="Traffic on the Freeway in Downtown Los Angeles Free Stock Photo (Reynaga, Pexels)."
+              />
+              <p className="imageCredit">Traffic on the Freeway in Downtown Los Angeles Free Stock Photo (Reynaga, Pexels).</p>
+            </div>
+          </section>
           <section className="openSection">
             <div className="openText">
               <h2>Historical Context</h2>
@@ -47,15 +68,24 @@ export default function Home() {
           <section className="openSection">
             <div className="openText">
               <h2>Our Data</h2>
-              <p>To measure the walkability levels, we relied on the United States Environmental Protection Agency's (EPA) National Walkability Index. This index ranges from 1 to 20, with 1 indicating low walkability and 20 indicating high walkability (National Walkability Index). To measure redlining, we used the Home Owners Loan Corporation (HOLC) neighborhood grading system dataset, which categorized California regions from A to D, with A being the ‘best’ neighborhood to lend to and D being a ‘hazardous’ neighborhood to lend to (Home Owners Loan Corporation). In addition, we also used government-funded datasets that include information on neighborhood economics, transportation, and health.</p>
-              <p>We chose these datasets because they came from the government, a credible source, and included geographic data we could compare with California regions. This is important to our project because we needed to visualize how, within one state, neighborhood walkability can vary based on historical precedent that has affected infrastructure funding today and how it continues to affect generations of people.</p>
+              <p>This project used the Environmental Protection Agency's (EPA) National Walkability Index as the foundational dataset. This index ranges from 1 to 20, with 1 indicating low walkability and 20 indicating high walkability (National Walkability Index). Using the EPA’s walkability scores as a baseline, the project then examined their relationship to other variables, such as history, transportation, economic status, and public health.</p>
+              <p>We chose redlining to represent the historical variable. Redlining, a banking practice that restricted people of color from receiving mortgages by grading certain neighborhoods as hazardous or a bad investment, continued from 1934 to 1968, when it was outlawed (Lathan, Redlining). To measure redlining, we used the Home Owners Loan Corporation (HOLC) neighborhood grading system dataset, which categorized California regions from A to D. Given this historical context, we wanted to see if historical redlining continued to affect walkability scores in California and then, in turn, if walkability scores related to other variables</p>
+              <p>To represent the other variables, transportation, public health, and economic status, we used distance to public transportation, obesity and physical activity rates, and the proportion of low-wage workers in each California county. For transportation and economic status, we used data from the EPA’s National Walkability Index, which measured variables such as distances to public transportation and commute distances. For the public health variables, we used data from the CDC’s Places Local Data, which included variables such as health risk behaviors and disabilities.</p>
+            </div>
+            <div className="openImage">
+              <img
+                src='epa.png'
+                alt="EPA logo."
+              />
+              <p className="imageCredit"></p>
             </div>
           </section>
+          
           <section className="mapSection">
             <h2>Explore the Map</h2>
             <p>
-              Hover over a county to see its walkability score, distance to the nearest
-              transit stop, and share of households without a car.
+              <em>Hover over a county to see its walkability score, distance to the nearest
+              transit stop, and share of households without a car.</em>
             </p>
             <TableauMap
               src="https://public.tableau.com/shared/K4RHFBMP7"

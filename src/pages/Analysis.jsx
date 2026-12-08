@@ -1,40 +1,52 @@
 import { useState } from 'react'
-import TableauMap from '../components/TableauMap'
+import RedliningSection from '../components/RedliningSection'
+import TransitSection from '../components/TransitSection'
+import HealthSection from '../components/HealthSection'
 
 const questions = [
   {
     id: 'q1',
     short: 'Redlining',
     question: 'Do historically redlined cities and neighborhoods have lower walkability, or higher?',
-    findings: ['[Finding 1]', '[Finding 2]', '[Finding 3]'],
-    takeaway: '[One sentence answering the question.]',
+    findings: [
+      'San Francisco: all four grades score about the same, between 15.4 and 16.0 out of 20.',
+      'San Jose: grade A scores the lowest (14.4), while B, C, and D are all around 15.1.',
+      'Los Angeles: scores rise steadily from A (11.8) to D (14.8), the opposite of what we expected.',
+    ],
+    takeaway: 'Redlined neighborhoods do not score lower on the EPA index, and in Los Angeles they score higher, because they tend to be denser and closer to transit. But the index does not measure sidewalks, shade, pollution, or safety.',
   },
   {
     id: 'q2',
     short: 'Transit access',
     question: 'How does transit access to jobs differ between low-wage and high-wage neighborhoods, and what does this suggest about who benefits most from current public transit?',
-    tableau: 'https://public.tableau.com/views/DGTHUM_17964274816480/TransitDashboard',
     findings: [
-      'Transit access in California is uneven: the average distance to the nearest transit stop ranges from about 0.17 to 0.70 miles by county.',
-      'Coastal counties such as San Francisco and Los Angeles are closest to transit.',
-      'Inland counties near the Sierra Nevada are much farther from transit stops.',
-      'San Bernardino County averages 0.36 miles to the nearest stop, with a walkability score of 11.19 out of 20 and 5.2% of households without a car.',
+      'San Francisco (0.17 miles), Alameda (0.23), and Los Angeles (0.25) have the closest transit stops.',
+      'Counties with the most low-wage workers (27.7%) are 0.37 miles from a stop on average.',
+      'Low-wage counties score 8.2 out of 20 on walkability, compared with 11.7 in higher-wage counties.',
     ],
-    takeaway: 'Less walkable, more rural counties also tend to be farther from transit, leaving households without cars with fewer ways to get around.',
+    takeaway: 'Public transit in California works best for those that already live in urban, well-off areas. Low-wage workers and those in rural areas live farther from transit and in less walkable places, so they must rely on cars.',
   },
   {
     id: 'q3',
     short: 'Health & environment',
     question: "What health factors influence walkability in lower vs. higher socio-economic regions, and what are they caused by?",
-    image: 'health_analysis.png',
-    imageAlt: 'Map of California counties shaded by EPA walkability score, with figures colored by average obesity rate',
-    findings: ['[Finding 1]', '[Finding 2]'],
-    takeaway: '[One sentence answering the question.]',
+    findings: [
+      'Walkability has a moderate negative relationship with the share of low-wage workers (r² = 0.409).',
+      'Walkability has a weak negative relationship with obesity (r² = 0.181).',
+      'Walkability has almost no relationship with physical inactivity (r² = 0.0013).',
+    ],
+    takeaway: 'Living in a more walkable county does not mean residents are more physically active. Economic status is more closely tied to walkability than health behaviors are.',
   },
 ]
 
+const sections = {
+  q1: <RedliningSection />,
+  q2: <TransitSection />,
+  q3: <HealthSection />,
+}
+
 export default function Analysis() {
-    const [active, setActive] = useState(0) 
+    const [active, setActive] = useState(0)
     const q = questions[active]
     return(
         <>
@@ -44,7 +56,7 @@ export default function Analysis() {
                 </div>
             </header>
             <main className="analysisPage">
-                <section className="litSection">
+                {/* <section className="litSection">
                     <h2>What Research Says</h2>
                     <p>
                         {"Existing research examines neighborhood walkability through economic, transportation, and health lenses. From an economic perspective, scholars have explored how historical redlining and socioeconomic inequality continue to shape neighborhood conditions. Estien and others (Estien et al.) found that historically redlined neighborhoods in California experience greater environmental disadvantages, while Paul and Taylor (Paul and Taylor) demonstrated that disadvantaged populations have become less represented in transit-friendly neighborhoods over time. Regarding transportation, research suggests that walkable neighborhoods generally provide better access to employment, grocery stores, public transit, and community amenities (Calise et al. ; Jeffrey et al.). However, Ki and Chen (Ki and Chen) argue that traditional walkability measures often overlook street-level conditions, meaning that higher walkability scores do not necessarily guarantee equitable accessibility."}
@@ -57,7 +69,7 @@ export default function Analysis() {
                         Index to explore relationships between neighborhood walkability, socioeconomic
                         conditions, transportation accessibility, and health-related inequalities.
                     </p>
-                </section>
+                </section> */}
                 <div className="qRow">
                     {questions.map((item, i) => (
                         <button
@@ -74,34 +86,19 @@ export default function Analysis() {
                     <span className="qLabel">Question {active + 1}</span>
                     <h2>{q.question}</h2>
 
-                    <div className="qGrid">
-                        <div className="qViz">
-                            {q.tableau ? (
-                                <TableauMap src={q.tableau} title={q.tableauTitle} />
-                            ) : q.image ? (
-                                <figure>
-                                <img
-                                    src={`${import.meta.env.BASE_URL}${q.image}`}
-                                    alt={q.imageAlt}
-                                />
-                                <figcaption className="imageCredit">{q.credit}</figcaption>
-                                </figure>
-                            ) : (
-                                <p>[Map coming soon]</p>
-                            )}
+                    <div className="qFindings qSummary">
+                        <div>
+                            <h3>What we found</h3>
+                            <ul>
+                                {q.findings.map((f, i) => <li key={i}>{f}</li>)}
+                            </ul>
                         </div>
-                        <div className="qFindings">
-                        <h3>What we found</h3>
-                        <ul>
-                            {q.findings.map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-
                         <div className="qTakeaway">
                             <strong>Key takeaway</strong>
                             <p>{q.takeaway}</p>
                         </div>
-                        </div>
                     </div>
+                    {sections[q.id]}
                 </section>
             </main>
         </>
