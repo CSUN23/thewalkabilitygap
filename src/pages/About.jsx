@@ -24,8 +24,8 @@ const team = [
         pronouns: "she/her",
         role: "Webpage Developer",
         photo: 'csun.png',
-        zoom: 1.5,
-        pos: 'center 85%',
+        zoom: 1.438,
+        pos: 'center 90%',
         bio: "Chloe Sun is a third-year Statistics and Data Science major at UCLA with interests in data analysis and software development. She has experience building statistical models, working with large datasets, and building websites. Chloe currently designs and works on the website using React, creating accessible and interactive features that bring the team’s research findings together in one piece."
     },
 
