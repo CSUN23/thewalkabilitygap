@@ -45,20 +45,6 @@ export default function Home() {
             </div>
             <div className="openImage">
               <img
-                src='hiscon.jpg'
-                alt="Traffic on the Freeway in Downtown Los Angeles Free Stock Photo (Reynaga, Pexels)."
-              />
-              <p className="imageCredit">Traffic on the Freeway in Downtown Los Angeles Free Stock Photo (Reynaga, Pexels).</p>
-            </div>
-          </section>
-
-          <section className="openSection">
-            <div className="openText">
-              <h2>Why we chose this topic</h2>
-              <p>As students living in Los Angeles, a city known for its car culture, our team wanted to investigate how walkability levels in California affect residents. After thorough research, we found that walkability levels were shaped by the history of redlining and continue to affect transportation, economic variables, and residents' health. </p>
-            </div>
-            <div className="openImage">
-              <img
                 src='intro.jpg'
                 alt='"Set Freeway Opening," 1960 (Los Angeles Public Library)'
               />
