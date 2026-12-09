@@ -13,11 +13,13 @@ import Timeline from './pages/Timeline'
 import Bibliography from './pages/Bib'
 import Data from './pages/Data'
 import Analysis from './pages/Analysis'
+import ScrollToTop from './components/ScrollToTop'
 
 function App() {
   // const [count, setCount] = useState(0);
   return (
-    <BrowserRouter basename="/thewalkabilitygap">
+    <BrowserRouter basename="/thewalkabilitygap/">
+      <ScrollToTop />
       <nav className="topBar">
         <Link to="/" className="brand">The Walkability Gap</Link>
 
