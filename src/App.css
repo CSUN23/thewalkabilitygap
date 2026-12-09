@@ -391,7 +391,6 @@
   .scrollPaper.unrolling { animation: none; }
 }
 
-/* Wait 0.6s closed, then unroll top to bottom */
 .scrollPaper.unrolling {
   animation: unroll 1.6s cubic-bezier(0.25, 0.8, 0.3, 1) 0.6s backwards;
 }
@@ -401,7 +400,55 @@
   to   { height: var(--paper-height); min-height: 0; }
 }
 
-/* Bottom rod spins at the same time */
+.dataSection { counter-reset: crit; }
+
+.critiqueBlock {
+  counter-increment: crit;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  column-gap: 3rem;
+  row-gap: 0;
+  padding: 3rem 0;
+  border-top: 1px solid var(--sage);
+  background: none;
+  box-shadow: none;
+}
+.critiqueBlock:last-child { border-bottom: 1px solid var(--sage); }
+
+.critiqueBlock h3 {
+  grid-column: 1;
+  grid-row: 1 / span 20;
+  align-self: start;
+  position: sticky;
+  top: 6rem;               
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--charcoal);
+}
+.critiqueBlock h3::before {
+  content: counter(crit, decimal-leading-zero);
+  display: block;
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--amber);
+  margin-bottom: 0.5rem;
+}
+
+.critiqueBlock p {
+  grid-column: 2;
+  margin: 0 0 1.25rem;
+  line-height: 1.85;
+  max-width: 68ch;
+}
+.critiqueBlock p:last-child { margin-bottom: 0; }
+
+@media (max-width: 800px) {
+  .critiqueBlock { grid-template-columns: 1fr; }
+  .critiqueBlock h3 { grid-row: auto; position: static; margin-bottom: 1rem; }
+  .critiqueBlock p { grid-column: 1; }
+}
 .scrollRoll.spinning {
   animation: spin 1.6s cubic-bezier(0.25, 0.8, 0.3, 1) 0.6s backwards;
 }
@@ -423,7 +470,43 @@
 .dataPage {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 0 1.5rem 4rem;     /* no padding on top, so the boxes can overlap */
+  padding: 0 1.5rem 4rem;    
+}
+
+.dataSection {
+  margin-top: 4rem;
+}
+.dataSection h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 2.2rem;
+  color: var(--charcoal);
+  text-align: center;
+  margin: 0 0 1rem;
+}
+
+.critiqueBlock {
+  background: #FFFDF7;
+  border: 1px solid var(--sage);
+  border-top: 4px solid var(--amber);
+  border-radius: 12px;
+  padding: 2rem 2.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 8px 20px rgba(46, 47, 45, 0.08);
+}
+.critiqueBlock h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  color: var(--green);
+  margin: 0 0 1rem;
+}
+.critiqueBlock p {
+  line-height: 1.8;
+  margin: 0 0 1rem;
+}
+.critiqueBlock p:last-child { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .critiqueBlock { padding: 1.5rem; }
 }
 
 .analysisPage {
