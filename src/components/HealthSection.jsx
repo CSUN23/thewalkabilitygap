@@ -5,7 +5,7 @@ export default function HealthSection() {
       <figure>
         <img
           className="healthImg"
-          src={`${import.meta.env.BASE_URL}health_scatter.png`}
+          src={`${import.meta.env.BASE_URL}health.png`}
           alt="Scatterplot of California counties comparing National Walkability Index scores with obesity, physical inactivity, and low-wage worker percentages, each with a trend line"
         />
       </figure>
@@ -26,10 +26,12 @@ export default function HealthSection() {
       <section className="cityBlock">
         <h3 className="cityName">What It Means</h3>
         <p>
-          This scatterplot shows a moderate negative relationship between walkability and the share of low-wage
-          workers (r² = 0.409), and a weak negative relationship with obesity (r² = 0.181). However, walkability
-          shows almost no relationship with physical inactivity (r² = 0.0013), suggesting that living in a more
-          walkable county does not necessarily mean residents are more active. Economic status may matter more.
+          Economic status shows the strongest negative relationship with walkability scores, obesity shows a
+          moderate negative relationship, and leisurely physical activity has almost no relationship. These
+          associations suggest that obesity rates may not be associated with behavioral change, but rather that
+          economic status mediates the relationship between walkability and obesity in California counties. In
+          addition, it suggests that walkable infrastructure alone does not guarantee better health outcomes for
+          residents; instead, it appears to depend on who can afford to live in walkable areas.
         </p>
       </section>
     </div>
