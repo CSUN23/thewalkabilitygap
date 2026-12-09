@@ -273,10 +273,11 @@
 }
 
 .memberPhoto img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  object-position: center top;  
 }
 
 .member:hover .memberPhoto {
@@ -1058,4 +1059,33 @@
 .tlImage .imageCredit {
   display: block;
   margin-top: 0.25rem;
+}
+
+.pdfRow {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.pdfButton {
+  display: inline-block;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(46, 47, 45, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pdfButton:hover {
+  background: var(--amber);
+  color: var(--charcoal);
+  transform: translateY(-2px);
+}
+
+.pdfButton:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
 }
