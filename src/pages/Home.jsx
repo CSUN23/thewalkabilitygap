@@ -78,8 +78,8 @@ export default function Home() {
               title="Interactive map of walkability and distance to transit in California"
             />
           </section>
-          <section className="litSection">
-            <h2>Why It Matters</h2>
+          {/* <section className="litSection"> */}
+            {/* <h2>Why It Matters</h2>
             <p>
               Our team chose to analyze walkability in California and how this connects to
               redlining and public health. Our goal is to find out whether the HOLC grades
@@ -109,7 +109,7 @@ export default function Home() {
               live and the history behind these areas impact how easily they can get to work
               every day, buy groceries, and maintain a healthy lifestyle.
             </p>
-          </section>
+          </section> */}
         </WalkingPath>
       </main>
     </>

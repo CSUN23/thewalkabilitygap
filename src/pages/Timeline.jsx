@@ -107,12 +107,15 @@ function TimelineItem({ event, side }) {
       <span className="tlDot" />
       <div className="tlCard">
         {event.image && (
-          <figure className="tlImage">
-            <div className="tlImgWrap">
-              <img src={`${import.meta.env.BASE_URL}timeline/${event.image}`} alt={event.alt} />
-            </div>
-            {event.credit && <figcaption className="imageCredit">{event.credit}</figcaption>}
-          </figure>
+            <figure className="tlImage">
+                <div className="tlImgWrap">
+                <img src={`${import.meta.env.BASE_URL}timeline/${event.image}`} alt={event.alt} />
+                </div>
+                <figcaption>
+                <span className="tlAlt" aria-hidden="true">{event.alt}</span>
+                {event.credit && <span className="imageCredit">{event.credit}</span>}
+                </figcaption>
+             </figure>
         )}
         <div className="tlText">
           <span className="tlYear">{event.year}</span>

@@ -1044,3 +1044,18 @@
   .tlItem, .tlItem.tlLeft, .tlItem.tlRight { opacity: 1; transform: none; transition: none; }
   .tlCard:hover, .tlCard:hover .tlImgWrap img { transform: none; }
 }
+
+.tlImage figcaption {
+  margin-top: 0.5rem;
+}
+.tlAlt {
+  display: block;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #4A4C48;
+}
+.tlImage .imageCredit {
+  display: block;
+  margin-top: 0.25rem;
+}
