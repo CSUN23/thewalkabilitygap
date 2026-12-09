@@ -37,6 +37,12 @@ const questions = [
     ],
     takeaway: 'Living in a more walkable county does not mean residents are more physically active. Economic status is more closely tied to walkability than health behaviors are.',
   },
+  {
+    id: 'q4',
+    short: 'Conclusion',
+    question: "Conclusion",
+    text: 'Walkability is more than a measure of urban infrastructure, sidewalk access, and intersections. Using the EPA’s National Walkability Index, we answered our three research questions; we found that historical neighborhood redlining, socioeconomic status, and public transportation accessibility all relate to walkability in ways more complex than the data can capture. While we questioned whether the HOLC’s neighborhood grading impacted major cities in California- San Francisco, Los Angeles, and San Jose- we ultimately found inconsistent results with its relationship to modern-day walkability scores. This leads us to question what factors truly drive score variation across California. To answer the other two research questions on public transportation and physical health, we found socioeconomic status to be a possible mediating variable. While historical redlining and unequal investment might shape neighborhood conditions today, socioeconomic and environmental disparities have a greater influence on whether residents benefit from walkable environments. In addition, urban communities generally have greater access to public transportation, employment opportunities, and community amenities, while rural and geographically isolated communities face greater barriers to access. Our project demonstrates the importance of approaching numerical values with a humanistic perspective to understand the historical and social contexts behind the data. Ultimately, the question is not simply how walkable a neighborhood is, but who benefits from walkability and who is left behind.',
+  },
 ]
 
 const sections = {
@@ -83,21 +89,25 @@ export default function Analysis() {
                 </div>
 
                 <section key={q.id} className="qPanel">
-                    <span className="qLabel">Question {active + 1}</span>
+                    {q.id !== 'q4' && <span className="qLabel">Question {active + 1}</span>}
                     <h2>{q.question}</h2>
 
-                    <div className="qFindings qSummary">
-                        <div>
-                            <h3>What we found</h3>
-                            <ul>
-                                {q.findings.map((f, i) => <li key={i}>{f}</li>)}
-                            </ul>
+                    {q.id === 'q4' ? (
+                        <p className="conclusionText">{q.text}</p>
+                    ) : (
+                        <div className="qFindings qSummary">
+                            <div>
+                                <h3>What we found</h3>
+                                <ul>
+                                    {q.findings.map((f, i) => <li key={i}>{f}</li>)}
+                                </ul>
+                            </div>
+                            <div className="qTakeaway">
+                                <strong>Key takeaway</strong>
+                                <p>{q.takeaway}</p>
+                            </div>
                         </div>
-                        <div className="qTakeaway">
-                            <strong>Key takeaway</strong>
-                            <p>{q.takeaway}</p>
-                        </div>
-                    </div>
+                    )}
                     {sections[q.id]}
                 </section>
             </main>

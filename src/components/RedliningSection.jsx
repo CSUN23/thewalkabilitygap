@@ -50,7 +50,7 @@ export default function RedliningSection() {
       <h3 className="sectionTitle">HOLC Data Compared to Walkability Scores</h3>
       <p className="vizIntro">Use the buttons in the visualization to switch between cities.</p>
       <TableauMap
-        src="https://public.tableau.com/views/RedliningViz/SF"
+        src="https://public.tableau.com/views/RedliningViz/LA"
         title="Interactive charts of HOLC grades and walkability scores in San Francisco, San Jose, and Los Angeles"
         height={750}
       />
