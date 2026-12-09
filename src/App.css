@@ -856,3 +856,98 @@
 .acknowledgements h1 {
   text-align: center;
 }
+
+/* timeline */
+.timeline {
+  list-style: none;
+  position: relative;
+  margin: 2rem 0 4rem;
+  padding: 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--sage);
+  border-radius: 2px;
+}
+
+.tlItem {
+  position: relative;
+  width: 50%;
+  margin-bottom: 2.5rem;
+  opacity: 1;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.tlItem.tlLeft  { padding-right: 2.5rem; transform: translateX(-50px); }
+.tlItem.tlRight { padding-left: 2.5rem; margin-left: 50%; transform: translateX(50px); }
+.tlItem.tlShow  { opacity: 1; transform: none; }
+
+.tlDot {
+  position: absolute;
+  top: 1.75rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--sage);
+  transition: transform 0.3 ease;
+  z-index: 1;
+}
+.tlLeft  .tlDot { right: -9px; }
+.tlRight .tlDot { left: -9px; }
+.tlItem:hover .tlDot { transform: scale(1.35); }
+
+.tlCard {
+  background: #FFFDF7;
+  border: 1px solid var(--sage);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 16px rgba(46, 47, 45, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.tlCard:hover {
+  transform: scale(1.04);
+  border-color: var(--green);
+  box-shadow: 0 14px 30px rgba(46, 47, 45, 0.18);
+}
+
+.tlImage { margin: 0 0 1rem; }
+.tlImgWrap { overflow: hidden; border-radius: 8px; }
+.tlImgWrap img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.tlCard:hover .tlImgWrap img { transform: scale(1.12); }
+
+.tlYear {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--charcoal);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+}
+.tlText h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; margin: 0.5rem 0; }
+.tlText p { margin: 0; line-height: 1.7; }
+
+@media (max-width: 700px) {
+  .timeline::before { left: 1rem; }
+  .tlItem, .tlItem.tlRight { width: 100%; margin-left: 0; padding: 0 0 0 2.5rem; }
+  .tlLeft .tlDot, .tlRight .tlDot { left: calc(1rem - 7px); right: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tlItem, .tlItem.tlLeft, .tlItem.tlRight { opacity: 1; transform: none; transition: none; }
+  .tlCard:hover, .tlCard:hover .tlImgWrap img { transform: none; }
+}

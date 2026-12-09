@@ -9,6 +9,7 @@ import './App.css'
 import Trail from './components/Trail'
 import Methodology from './pages/Methodology'
 import MeetTheTeam from './pages/About'
+import Timeline from './pages/Timeline'
 import Bibliography from './pages/Bib'
 import Data from './pages/Data'
 import Analysis from './pages/Analysis'
@@ -22,6 +23,7 @@ function App() {
 
         <div className="navLinks">
           <NavLink to="/data">Data</NavLink>
+          <NavLink to="/timeline">Timeline</NavLink>
           <NavLink to="/analysis">Analysis</NavLink>
           <NavLink to="/methodology">Methodology</NavLink>
           <NavLink to="/bibliography">Bibliography</NavLink>
@@ -34,6 +36,7 @@ function App() {
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/bibliography" element={<Bibliography />} />
         <Route path="/data" element={<Data />} />
+        <Route path="/timeline" element={<Timeline />} />
         <Route path="/analysis" element={<Analysis />} />
       </Routes>
     </BrowserRouter>
