@@ -6,7 +6,7 @@ const team = [
         pronouns: "he/him",
         role: "Data Visualization Specialist",
         photo: "AlexUlloa.jpg",
-        bio: "Alexander Ulloa is a first-year transfer student at UCLA from Orange County, majoring in Physics with an interest in medical physics, emphasizing on medical imaging and radiology. He hopes to pursue a career as a practicing Medical Physicist in a clinical setting. Alex has experience in a lab setting, and has experience in image processing and deep-learning tools. Alex currently works on creating data visualizations, interpreting results, and helping the team maintain a clear goal on this project. (WIP)"
+        bio: "Alexander Ulloa is a first-year transfer student at UCLA from Orange County, majoring in Physics with an interest in medical physics, emphasizing on medical imaging and radiology. He hopes to pursue a career as a practicing Medical Physicist in a clinical setting. Alex has experience in a lab setting, and has experience in image processing and deep-learning tools. Alex currently works on creating data visualizations, interpreting results, and helping the team maintain a clear goal on this project."
     },
 
     {

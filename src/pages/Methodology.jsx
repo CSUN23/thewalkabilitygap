@@ -65,7 +65,7 @@ export default function Methodology() {
             </div>
             <div className="circle">
                 <h3>Claude</h3>
-                <p>Thank you to Claude for keeping us on track, checking parts our group is lacking in and needs to improve. It also educated us on what kinds of visualization is most helpful for our project, grammar issues, and website layout ideas.</p>
+                <p>Thank you to Claude, an AI assistant, for keeping us on track, checking parts our group is lacking in and needs to improve. It also educated us on what kinds of visualization is most helpful for our project, grammar issues, and website layout ideas.</p>
             </div>
         </div>
       </div>
