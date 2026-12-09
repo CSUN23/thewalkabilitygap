@@ -52,6 +52,7 @@ const team = [
         pronouns: "she/her",
         role: "Content Developer",
         photo: "Zihan.jpg",
+        pos: 'center 20%',
         bio: "Zihan Wang is a senior transfer student at UCLA from China, majoring in Anthropology with a strong interest in social behavior, culture, and consumer psychology. She has experience in business consulting and digital content creation, and hopes to pursue a career that combines business, data analysis, and consumer insights. Zihan contributes to the team through research, data analysis, and creative problem-solving, helping connect academic findings with real-world applications."
     }
 ]
